@@ -294,7 +294,7 @@ def compute_metrics(activities: List[Activity], year: Optional[int], lang: str =
         'warnings': warnings,
         'countries': [],
         'geo': {'countries': [], 'gps_activities': len(gps_acts), 'no_gps_activities': len(act)-len(gps_acts), 'map_svg': None},
-        'credits': {'map': 'Natural Earth (public domain)', 'music': 'none', 'brand': 'Not affiliated with Strava'},
+        'credits': {'map': 'Natural Earth (public domain)', 'music': 'none', 'brand': 'Not affiliated with source platforms'},
         'activities_count': len(act),
     }
     return dataset

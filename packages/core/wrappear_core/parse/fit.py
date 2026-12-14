@@ -29,6 +29,7 @@ def parse_fit_file(path: str, max_track_points: int = 500) -> Dict[str, Any]:
             hr_sum = 0.0
             hr_max = 0.0
             sport = None
+            first_ts = None
             for frame in fit:
                 if not isinstance(frame, fitdecode.FitDataMessage):
                     continue
@@ -41,9 +42,16 @@ def parse_fit_file(path: str, max_track_points: int = 500) -> Dict[str, Any]:
                             res['hr'].avg = float(f.value)
                         if f.name == 'max_heart_rate' and f.value:
                             res['hr'].max = float(f.value)
-                        if f.name in ('total_ascent','total_calories','total_distance','total_timer_time','avg_speed','max_speed'):
+                        if f.name in ('start_time','total_elapsed_time','total_timer_time','total_distance',
+                                      'total_ascent','total_descent','total_calories','avg_speed','max_speed'):
                             res['meta'][f.name] = f.value
                 elif name == 'record':
+                    try:
+                        ts = frame.get_value('timestamp')
+                    except Exception:
+                        ts = None
+                    if ts is not None and (first_ts is None or ts < first_ts):
+                        first_ts = ts
                     # heart rate
                     try:
                         hr = frame.get_value('heart_rate')
@@ -90,6 +98,8 @@ def parse_fit_file(path: str, max_track_points: int = 500) -> Dict[str, Any]:
                     # keep but mark samples 0; coverage logic will treat carefully
                     pass
             res['meta']['sport'] = sport
+            if not res['meta'].get('start_time') and first_ts is not None:
+                res['meta']['start_time'] = first_ts
     except Exception as e:
         res['error'] = str(e)
     return res

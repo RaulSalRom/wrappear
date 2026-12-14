@@ -99,17 +99,17 @@ Cuando el ZIP trae resumen + ficheros (o duplicados):
 
 **Meta:** cualquier ZIP/carpeta con actividades funciona, sin ser específico de Garmin.
 
-- [ ] `ingest/fs.py`: indexar + extracción segura (anti zip-slip) + cache local.
-- [ ] `ingest/detect.py`: detección por firmas + `--source`.
-- [ ] `ingest/base.py`: contrato `Adapter` + `LoadResult`.
-- [ ] Refactor `strava_zip.py` -> `ingest/strava.py` (misma lógica/salida, sin regresión).
-- [ ] `parse/gpx.py` (stdlib `xml.etree`): `<trkpt lat/lon>`, `<time>`, `<ele>`, distancia haversine, desnivel, tipo.
-- [ ] `parse/tcx.py` (stdlib): trackpoints/laps básicos.
-- [ ] `ingest/files.py`: adaptador genérico para `.fit/.fit.gz/.gpx/.tcx` sueltos/mezclados.
-- [ ] `normalize/dedupe.py` + ampliar `model.py` (`source`, `source_id`, `parse_confidence`, `raw_refs`).
-- [ ] `report.json`: añadir `source_detected`, `manifest`, `parsed_by_type`, `deduped`, `unparsed_samples`.
-- [ ] CLI: `--source auto|strava|files|garmin`, `--list` (inspección sin generar), errores accionables.
-- [ ] Web: nota de fuente genérica (no hardcodear “Strava”).
+- [x] `ingest/fs.py`: indexar + extracción segura (anti zip-slip) + cache local.
+- [x] `ingest/detect.py`: detección por firmas + `--source`.
+- [x] `ingest/base.py`: contrato `Adapter` + `LoadResult`.
+- [x] Refactor `strava_zip.py` -> `ingest/strava.py` (misma lógica/salida, sin regresión).
+- [x] `parse/gpx.py` (stdlib `xml.etree`): `<trkpt lat/lon>`, `<time>`, `<ele>`, distancia haversine, desnivel, tipo.
+- [x] `parse/tcx.py` (stdlib): trackpoints/laps básicos.
+- [x] `ingest/files.py`: adaptador genérico para `.fit/.fit.gz/.gpx/.tcx` sueltos/mezclados.
+- [x] `normalize/dedupe.py` + ampliar `model.py` (`source`, `source_id`, `parse_confidence`, `raw_refs`).
+- [x] `report.json`: añadir `source_detected`, `manifest`, `parsed_by_type`, `deduped`, `unparsed_samples`.
+- [x] CLI: `--source auto|strava|files|garmin`, `--list` (inspección sin generar), errores accionables.
+- [x] Web: nota de fuente genérica (no hardcodear “Strava”).
 
 **Resultado:** “pásale un zip con todo” funciona para exports Strava y para carpetas/ZIPs de FIT/GPX/TCX.
 

@@ -21,6 +21,19 @@ def _fmt_range(a: str,b:str,lang:str) -> str:
     if not a or not b: return ''
     return f"{_fmt_date(a,lang)} – {_fmt_date(b,lang)}"
 
+def _source_label(source: str, lang: str) -> str:
+    labels = {
+        'strava': ('export de Strava', 'Strava export'),
+        'garmin': ('export de Garmin', 'Garmin export'),
+        'files': ('archivos de actividad (FIT/GPX/TCX)', 'activity files (FIT/GPX/TCX)'),
+        'apple': ('export de Apple Health', 'Apple Health export'),
+        'strava-export': ('export de Strava', 'Strava export'),
+    }
+    pair = labels.get(source or '')
+    if pair:
+        return pair[0] if lang == 'es' else pair[1]
+    return source or ('desconocida' if lang == 'es' else 'unknown')
+
 def to_web_dataset(ds: Dict[str, Any]) -> Dict[str, Any]:
     """Adapt canonical dataset.json to the web template shape."""
     lang = (ds.get('meta') or {}).get('lang','es')
@@ -229,7 +242,9 @@ def to_web_dataset(ds: Dict[str, Any]) -> Dict[str, Any]:
             'no_distance_sports': [s for s in sports if s.get('sessions',0)>0 and (s.get('distance_coverage') or 0) == 0],
         },
         'method': [w.get('message') for w in warnings] + [
-            ('Fuente: export de Strava.' if lang=='es' else 'Source: Strava export.'),
+            (f"Fuente detectada: {_source_label(meta.get('source_detected') or meta.get('source'), lang)}."
+             if lang=='es' else
+             f"Detected source: {_source_label(meta.get('source_detected') or meta.get('source'), lang)}."),
             ('Calculado localmente con wrappear. Sin datos inventados.' if lang=='es' else 'Computed locally with wrappear. No invented data.'),
         ],
     }

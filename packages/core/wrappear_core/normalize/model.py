@@ -22,6 +22,12 @@ class Activity:
     sport: str  # normalized: ride, run, swim, walk, hike, workout, weights, other
     sport_raw: str
     name: str
+    # provenance
+    source: str = 'unknown'  # strava_csv | fit | gpx | tcx | combinación con "+"
+    source_id: Optional[str] = None
+    tz: Optional[str] = None
+    parse_confidence: str = 'unknown'  # high | medium | low
+    raw_refs: List[str] = field(default_factory=list)
     moving_s: float = 0.0
     elapsed_s: float = 0.0
     distance_m: float = 0.0

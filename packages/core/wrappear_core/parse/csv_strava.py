@@ -15,6 +15,11 @@ SPORT_MAP = {
     'swim':'swim','natación':'swim','natacion':'swim','openwaterswim':'swim',
     'workout':'workout','entrenamiento':'workout','entrenamiento con pesas':'weights','weighttraining':'weights','pesas':'weights','strengthtraining':'weights',
     'yoga':'yoga','rowing':'row','remo':'row',
+    # TCX/FIT/Garmin habituales (clave con espacios/guiones ya normalizados)
+    'running':'run','cycling':'ride','biking':'ride','walking':'walk','hiking':'hike','swimming':'swim',
+    'roadbiking':'ride','roadbike':'ride','mountainbiking':'ride','gravelcycling':'ride','gravelride':'ride',
+    'indoorcycling':'ride','virtualcycling':'ride','lapswimming':'swim','openwaterswimming':'swim',
+    'strength_training':'weights','training':'workout','generic':'other','multisport':'other',
 }
 
 SPORT_LABEL_ES = {

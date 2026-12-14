@@ -10,15 +10,17 @@ const repo = path.resolve(here, '../../..');
 const coreDir = path.join(repo, 'packages/core');
 
 function usage() {
-  console.log(`wrappear — turn a Strava export into a shareable Wrapped (local, privacy-first)
+  console.log(`wrappear — turn an activity export into a shareable Wrapped (local, privacy-first)
 
 Usage:
-  wrappear build --in <export.zip|folder> [--year 2026] [--out dist] [--name "Tu año"] [--lang es|en] [--units metric|imperial] [--private] [--no-geo]
+  wrappear build --in <zip|folder|file> [--year 2026] [--out dist] [--name "Tu año"] [--lang es|en] [--units metric|imperial] [--private] [--no-geo] [--source auto|strava|files|garmin] [--strict]
+  wrappear build --in <zip|folder|file> --list
   wrappear doctor
   wrappear --help
 
 Notes:
-  - MVP supports Strava export ZIP/folder.
+  - Accepts Strava export ZIP/folder, or any folder/ZIP/file with FIT, GPX or TCX.
+  - --list inspects what was found without generating output.
   - Runs fully local. No data is uploaded.
   - --video is planned (not in MVP default).`);
 }
@@ -84,8 +86,12 @@ async function cmdBuild(args) {
   if (args.private) pyArgs.push('--private');
   if (args['no-geo']) pyArgs.push('--no-geo');
   if (args['countries-geo']) pyArgs.push('--countries-geo', String(args['countries-geo']));
+  if (args.source) pyArgs.push('--source', String(args.source));
+  if (args.strict) pyArgs.push('--strict');
+  if (args.list) pyArgs.push('--list');
   const code = runPython(pyArgs);
   if (code !== 0) process.exit(code);
+  if (args.list) return;
 
   // web bundler
   const dist = path.resolve(out);
