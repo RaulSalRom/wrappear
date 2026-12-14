@@ -1,0 +1,6 @@
+SIL OPEN FONT LICENSE 1.1
+
+This license applies to the bundled font files (Space Grotesk, Inter) when included.
+See https://scripts.sil.org/OFL for the full license text.
+Space Grotesk: https://fonts.google.com/specimen/Space+Grotesk
+Inter: https://fonts.google.com/specimen/Inter

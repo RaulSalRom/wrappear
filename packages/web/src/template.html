@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0b0705">
+<meta name="description" content="__META_DESCRIPTION__">
+<title>__PAGE_TITLE__</title>
+<script>document.documentElement.classList.add('js')</script>
+<style>__CSS__</style>
+</head>
+<body>
+<div id="grain"></div>
+<div id="vignette"></div>
+<div id="progress"><i></i></div>
+<div id="dots" aria-label="Secciones"></div>
+<div id="audio-ui" style="display:none">
+  <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span id="track-name"></span>
+  <button id="mute" aria-label="Mute music" title="Mute">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+  </button>
+</div>
+
+<div id="start-overlay">
+  <div class="start-mark"><span>WRAPPED <b id="ov-year">____</b></span><span>·</span><span id="ov-name">YOU</span></div>
+  <svg class="start-art" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path id="ov-route" d="" fill="none" stroke="#ff7a1a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle id="ov-route-start" cx="0" cy="0" r="7" fill="#fff0dd"/>
+  </svg>
+  <div class="start-copy">
+    <div class="start-eyebrow" id="ov-eyebrow"></div>
+    <h1 class="start-title" id="ov-title"></h1>
+    <p class="start-sub" id="ov-sub"></p>
+    <button id="start-btn"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span> <span id="ov-cta">Start</span></button>
+    <p class="start-note" id="ov-note"></p>
+  </div>
+</div>
+
+<main id="scenes"></main>
+
+<div id="capture-fade"></div>
+<audio id="audio-a" loop preload="auto"></audio>
+<audio id="audio-b" loop preload="auto"></audio>
+<script>
+window.WRAPPED = __DATA_JSON__;
+window.WRAPPEAR_CONFIG = __CONFIG_JSON__;
+</script>
+<script>__JS__</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "wrappear",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Turn activity exports into a shareable Wrapped-style static page. Privacy-first, local.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm -w apps/cli run build",
+    "dev": "npm -w apps/cli run dev",
+    "test": "npm -w apps/cli run test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
